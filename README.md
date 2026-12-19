@@ -6,7 +6,7 @@
   <a href="https://github.com/levimackay/izvor/actions/workflows/ci.yml"><img src="https://github.com/levimackay/izvor/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
   <img src="https://img.shields.io/badge/written_in-C11-4fd1c5?style=flat-square" alt="written in C11">
   <img src="https://img.shields.io/badge/dependencies-none-4fd1c5?style=flat-square" alt="no dependencies">
-  <img src="https://img.shields.io/badge/tests-41_programs,_both_ways-b39ddb?style=flat-square" alt="41 golden programs, interpreted and compiled">
+  <img src="https://img.shields.io/badge/tests-42_programs,_both_ways-b39ddb?style=flat-square" alt="42 golden programs, interpreted and compiled">
   <img src="https://img.shields.io/badge/license-MIT-8b949c?style=flat-square" alt="MIT license">
 </p>
 
@@ -177,7 +177,7 @@ guessed are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```sh
 make                                   # build the compiler
-make test                              # 41 programs, interpreted and compiled
+make test                              # 42 programs, interpreted and compiled
 ./build/izvor run examples/collatz.iz  # interpret
 ./build/izvor build examples/fib.iz    # native binary at examples/fib
 ./build/izvor emit examples/fib.iz     # read the C it writes

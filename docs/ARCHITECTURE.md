@@ -24,16 +24,16 @@ that the checker should have stopped, that is a checker bug.
 
 ## Modules
 
-| File | What it does |
-|---|---|
-| `src/lexer.c` | Characters into tokens. One character of lookahead, no backtracking. |
-| `src/ast.c` | Tree nodes, statements, functions, and freeing all of it. |
-| `src/parser.c` | Recursive descent, one function per precedence level, with error recovery. |
-| `src/check.c` | Names, types, returns, and everything else that is wrong without being a syntax error. |
-| `src/interp.c` | The tree-walking interpreter. |
-| `src/codegen.c` | Writes the program out as C. |
-| `src/diag.c` | The single place that decides what an error looks like. |
-| `src/main.c` | The driver: `run`, `build`, `emit`, `-e`. |
+| File               | What it does |
+|--------------------|---|
+| `src/lexer.c`      | Characters into tokens. One character of lookahead, no backtracking. |
+| `src/ast.c`        | Tree nodes, statements, functions, and freeing all of it. |
+| `src/parser.c`     | Recursive descent, one function per precedence level, with error recovery. |
+| `src/check.c`      | Names, types, returns, and everything else that is wrong without being a syntax error. |
+| `src/interp.c`     | The tree-walking interpreter. |
+| `src/codegen.c`    | Writes the program out as C. |
+| `src/diag.c`       | The single place that decides what an error looks like. |
+| `src/main.c`       | The driver: `run`, `build`, `emit`, `-e`. |
 | `src/lexer_main.c` | `lexdump`, a token dumper for debugging the lexer by itself. |
 
 ## Decisions worth defending

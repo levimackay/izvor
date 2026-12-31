@@ -1,4 +1,5 @@
 #include <assert.h>
+#include <limits.h>
 #include <stdio.h>
 #include <string.h>
 #include "../src/lexer.h"
@@ -37,6 +38,12 @@ int main(void) {
     };
     expect_types("== = != ! <= < >= > -> - && ||", pairs);
 
+    TokenType compound[] = {
+        TOK_PLUS_EQUAL, TOK_MINUS_EQUAL, TOK_STAR_EQUAL, TOK_SLASH_EQUAL, TOK_PERCENT_EQUAL,
+        TOK_MINUS, TOK_ARROW, TOK_MINUS_EQUAL, TOK_SLASH_EQUAL, TOK_NUMBER, TOK_EOF
+    };
+    expect_types("+= -= *= /= %= - -> -= /=2 // /=", compound);
+
     TokenType punctuation[] = {
         TOK_LBRACE, TOK_RBRACE, TOK_COMMA, TOK_COLON, TOK_SEMICOLON, TOK_PERCENT, TOK_EOF
     };
@@ -52,7 +59,11 @@ int main(void) {
     t = lexer_next(&lx);
     assert(t.type == TOK_NUMBER && t.value == 9223372036854775807L);
 
-    const char *big = "9223372036854775808 1";
+    lexer_init(&lx, "9223372036854775808");
+    t = lexer_next(&lx);
+    assert(t.type == TOK_NUMBER && t.value == LONG_MIN && t.length == 19);
+
+    const char *big = "9223372036854775809 1";
     lexer_init(&lx, big);
     t = lexer_next(&lx);
     assert(t.type == TOK_ERROR);
@@ -62,6 +73,7 @@ int main(void) {
 
     assert(strcmp(token_type_name(TOK_ARROW), "ARROW") == 0);
     assert(strcmp(token_type_name(TOK_IDENT), "IDENT") == 0);
+    assert(strcmp(token_type_name(TOK_PERCENT_EQUAL), "PERCENT_EQUAL") == 0);
 
     printf("test_lexer_5 passed\n");
     return 0;

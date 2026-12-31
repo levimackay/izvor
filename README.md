@@ -6,7 +6,7 @@
   <a href="https://github.com/levimackay/izvor/actions/workflows/ci.yml"><img src="https://github.com/levimackay/izvor/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
   <img src="https://img.shields.io/badge/written_in-C11-4fd1c5?style=flat-square" alt="written in C11">
   <img src="https://img.shields.io/badge/dependencies-none-4fd1c5?style=flat-square" alt="no dependencies">
-  <img src="https://img.shields.io/badge/tests-36_programs,_both_ways-b39ddb?style=flat-square" alt="36 golden programs, interpreted and compiled">
+  <img src="https://img.shields.io/badge/tests-42_programs,_both_ways-b39ddb?style=flat-square" alt="42 golden programs, interpreted and compiled">
   <img src="https://img.shields.io/badge/license-MIT-8b949c?style=flat-square" alt="MIT license">
 </p>
 
@@ -88,7 +88,7 @@ from outside. An izvor loop runs for as long as its condition holds.
 | What it has today | |
 |---|---|
 | **Types** | `Int` (64-bit, signed) and `Bool`, inferred or written out: `let age: Int = 22;` |
-| **Bindings** | `let` never changes, `var` can. No shadowing, so a name always means one thing. |
+| **Bindings** | `let` never changes, `var` can, with `=` or `+= -= *= /= %=`. No shadowing, so a name always means one thing. |
 | **Functions** | Typed parameters, optional return type, recursion, callable before they're declared |
 | **Control flow** | `if` / `else if` / `else`, `while`, `return` |
 | **Operators** | `+ - * / %`, comparisons, `== !=`, and `&& \|\| !` with short-circuiting |
@@ -110,7 +110,7 @@ compiled.
 ## Two back ends, one answer
 
 <p align="center">
-  <img src="docs/img/tests.svg" width="100%" alt="All 36 golden test programs, each with two passing marks: one for the interpreter and one for the compiled binary.">
+  <img src="docs/img/tests.svg" width="100%" alt="The golden test programs, each with two passing marks: one for the interpreter and one for the compiled binary.">
 </p>
 
 Every program in [`tests/golden`](tests/golden) has its exact output checked
@@ -147,12 +147,12 @@ source ─▶ lexer ─▶ parser ─▶ checker ─┬─▶ interpreter       
 
 | Stage | File | Lines | What it does |
 |---|---|---:|---|
-| Lexer | [`lexer.c`](src/lexer.c) | 286 | Characters to tokens. One character of lookahead, never backtracks. |
-| Parser | [`parser.c`](src/parser.c) | 576 | Recursive descent, one function per precedence level, recovers after errors. |
-| Tree | [`ast.c`](src/ast.c) | 335 | Tagged unions for expressions and statements, and freeing all of it. |
-| Checker | [`check.c`](src/check.c) | 386 | Names, types, returns, arity, dead code. Reports everything it finds. |
+| Lexer | [`lexer.c`](src/lexer.c) | 307 | Characters to tokens. One character of lookahead, never backtracks. |
+| Parser | [`parser.c`](src/parser.c) | 605 | Recursive descent, one function per precedence level, recovers after errors. |
+| Tree | [`ast.c`](src/ast.c) | 336 | Tagged unions for expressions and statements, and freeing all of it. |
+| Checker | [`check.c`](src/check.c) | 388 | Names, types, returns, arity, dead code. Reports everything it finds. |
 | Interpreter | [`interp.c`](src/interp.c) | 251 | Walks the checked tree. The reference the compiled output has to match. |
-| Code generator | [`codegen.c`](src/codegen.c) | 488 | Writes readable C and pins down evaluation order. |
+| Code generator | [`codegen.c`](src/codegen.c) | 499 | Writes readable C and pins down evaluation order. |
 | Diagnostics | [`diag.c`](src/diag.c) | 144 | The single definition of what an error looks like. |
 | Driver | [`main.c`](src/main.c) | 265 | `run`, `build`, `emit`, `-e`, and piping C into `cc`. |
 
@@ -181,7 +181,7 @@ guessed are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```sh
 make                                   # build the compiler
-make test                              # 36 programs, interpreted and compiled
+make test                              # 42 programs, interpreted and compiled
 ./build/izvor run examples/collatz.iz  # interpret
 ./build/izvor build examples/fib.iz    # native binary at examples/fib
 ./build/izvor emit examples/fib.iz     # read the C it writes
@@ -195,15 +195,6 @@ make test                              # 36 programs, interpreted and compiled
 Arrays, structs and strings, with the small runtime they need. After that,
 `parallel` blocks where sharing mutable state is a compile error instead of a
 race. The plan is in [docs/ROADMAP.md](docs/ROADMAP.md).
-
-## The IDE
-
-<a href="https://github.com/levimackay/izvor-studio"><img src="https://raw.githubusercontent.com/levimackay/izvor-studio/main/docs/hero-workspace.jpg" width="100%" alt="Izvor Studio, a design prototype of an IDE for izvor"></a>
-
-There's a design prototype of an IDE for izvor,
-[Izvor Studio](https://github.com/levimackay/izvor-studio). It was designed
-with Claude Design, and it shows where the tooling could go rather than
-anything that exists yet.
 
 ## Layout
 

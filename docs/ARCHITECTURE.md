@@ -24,16 +24,16 @@ that the checker should have stopped, that is a checker bug.
 
 ## Modules
 
-| File | What it does |
-|---|---|
-| `src/lexer.c` | Characters into tokens. Two characters of lookahead, the second only to tell `//` from `/`, and no backtracking. |
-| `src/ast.c` | Tree nodes, statements, functions, and freeing all of it. |
-| `src/parser.c` | Recursive descent, one function per precedence level, with error recovery. |
-| `src/check.c` | Names, types, returns, and everything else that is wrong without being a syntax error. |
-| `src/interp.c` | The tree-walking interpreter. |
-| `src/codegen.c` | Writes the program out as C. |
-| `src/diag.c` | The single place that decides what an error looks like. |
-| `src/main.c` | The driver: `run`, `build`, `emit`, `-e`. |
+| File               | What it does |
+|--------------------|---|
+| `src/lexer.c`      | Characters into tokens. Two characters of lookahead, the second only to tell `//` from `/`, and no backtracking. |
+| `src/ast.c`        | Tree nodes, statements, functions, and freeing all of it. |
+| `src/parser.c`     | Recursive descent, one function per precedence level, with error recovery. |
+| `src/check.c`      | Names, types, returns, and everything else that is wrong without being a syntax error. |
+| `src/interp.c`     | The tree-walking interpreter. |
+| `src/codegen.c`    | Writes the program out as C. |
+| `src/diag.c`       | The single place that decides what an error looks like. |
+| `src/main.c`       | The driver: `run`, `build`, `emit`, `-e`. |
 | `src/lexer_main.c` | `lexdump`, a token dumper for debugging the lexer by itself. |
 
 ## Decisions worth defending
@@ -173,10 +173,6 @@ limit of 256.
 **Columns are counted in bytes.** Non-ASCII is only allowed in comments,
 and a comment runs to the end of its line, so the only error that can
 land after one on the same line is an unexpected end of file.
-
-**The most negative Int can't be written as a literal.**
-`-9223372036854775808` is a minus sign applied to a number that doesn't
-fit. `-9223372036854775807 - 1` works.
 
 **`build` hides the C compiler's output.** If `cc` rejects the generated
 code, that's a bug in izvor, and `izvor emit` is how to look at what it
